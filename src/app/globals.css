@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TOKENS DE DISEÑO — personaliza aquí la paleta de tu negocio
+   Cambia la paleta completa y las sombras en :root. Los componentes solo usan
+   utilidades semánticas (bg-surface, text-foreground, bg-primary, etc.),
+   así que no hace falta tocar archivos de componentes para cambiar el estilo.
+   Mantén los contrastes WCAG AA (4.5:1 en texto normal) y sincroniza
+   businessConfig.theme en src/config/business.ts con --background, --primary
+   y --on-primary (se usan en la barra del navegador y en el favicon).
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Superficies y texto */
+  --background: #f4f2ec;
+  --surface: #ffffff;
+  --surface-soft: #e9e6dd;
+  --foreground: #17211d;
+  --foreground-soft: #2d3934;
+  --muted: #58635d;
+  --line: #d9d5ca;
+  --line-strong: #8c897e;
+
+  /* Acción principal y acentos */
+  --primary: #1f5a46;
+  --primary-hover: #174735;
+  --on-primary: #ffffff;
+  --accent-soft: #e1eee7;
+  --accent-ink: #184736;
+  --accent-bright: #9ad9bd; /* Acento legible sobre fondos oscuros */
+  --warn-soft: #fbeeda;
+  --warn-ink: #7a4508;
+
+  /* Superficies oscuras (sección de paquetes, pie y tarjeta del hero) */
+  --dark: #14201b;
+  --dark-soft: #22342c;
+  --on-dark: #f5f3ed;
+  --on-dark-muted: #b7c5be;
+
+  /* Utilidades */
+  --focus: #2e8b6c;
+  --overlay: rgb(10 16 13 / 0.64);
+  --card-shadow: 0 18px 45px -30px rgb(20 32 27 / 0.35);
+  --float-shadow: 0 30px 70px -30px rgb(20 32 27 / 0.45);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-foreground: var(--foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-bright: var(--accent-bright);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+
+  --color-dark: var(--dark);
+  --color-dark-soft: var(--dark-soft);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --color-overlay: var(--overlay);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --shadow-card: var(--card-shadow);
+  --shadow-float: var(--float-shadow);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  dialog::backdrop {
+    background-color: var(--overlay);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Evita que el fondo haga scroll mientras el detalle del servicio está abierto. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Enlace para saltar directo al contenido con teclado. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: 9999px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: transform 150ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Fondo de puntos del hero, construido solo con tokens. */
+  .hero-grid {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      circle at center,
+      var(--accent-soft) 0%,
+      transparent 68%
+    );
+  }
+}
