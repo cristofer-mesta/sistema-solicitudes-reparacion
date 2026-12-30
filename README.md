@@ -4,7 +4,7 @@ Sitio web de una sola página para negocios de servicios que quieren mostrar su 
 
 La versión publicada es la **demo** de un taller de reparaciones en La Laguna (Lerdo, Gómez Palacio y Torreón): **<https://cris-taller.vercel.app>** (proyecto de Vercel `cris-taller`). Todo su contenido (nombre, textos, catálogo, precios y colores) es de ejemplo y se puede cambiar sin tocar los componentes para adaptarla a otro negocio.
 
-> **¿Vas a usarla para tu negocio?** Sigue la [guía de personalización](#guía-de-personalización) y revisa el [checklist antes de publicar](#checklist-antes-de-publicar).
+> **¿Vas a usarla para tu negocio?** Sigue la [guía de personalización](#guía-de-personalización).
 
 ---
 
@@ -117,22 +117,6 @@ Mantén los contrastes WCAG AA (4.5:1 para texto normal) y sincroniza `businessC
 ### 5. Mensaje de WhatsApp
 
 Los mensajes que se abren en WhatsApp son **placeholders de ejemplo**. La plantilla del mensaje de cotización (saludo, etiquetas «Servicio»/«Paquete» y nota final) está en `siteContent.quote.whatsapp` (`src/config/content.ts`). El mensaje del botón «Preguntar» de las preguntas frecuentes está en `siteContent.faq.whatsapp.message`. La estructura del resumen se arma en `src/lib/whatsapp.ts` y el enlace usa `https://wa.me/<whatsappNumber>`.
-
----
-
-## Checklist antes de publicar
-
-- [ ] `name` es tu nombre real e `isProvisionalName` está en `false`.
-- [ ] `whatsappNumber` tiene tu número real (solo dígitos, con código de país) y probaste enviar una cotización desde el sitio.
-- [ ] `zone` y `cities` corresponden a tu zona de atención.
-- [ ] `currency`, `currencySymbol` y `locale` son los de tu país.
-- [ ] Reemplazaste los servicios, paquetes y precios de ejemplo por los de tu negocio y borraste los que no ofreces.
-- [ ] Revisaste las preguntas frecuentes y los avisos de tu catálogo (licencias, garantías, alcances).
-- [ ] Sustituiste los textos de demostración de `src/config/content.ts` por los de tu negocio.
-- [ ] La paleta conserva contrastes AA y `theme` en `business.ts` coincide con `globals.css`.
-- [ ] El logo y el favicon se ven bien en escritorio y en móvil.
-- [ ] `npm run lint`, `npm run typecheck` y `npm run build` pasan sin errores.
-- [ ] El sitio publicado carga bien y el botón de WhatsApp abre tu chat.
 
 > **Datos de la demo:** `Taller de Reparaciones` es un nombre de ejemplo; la zona es La Laguna (Lerdo, Gómez Palacio y Torreón, México); el número de WhatsApp configurado es un **placeholder de ejemplo** (`5210000000000`); los mensajes de WhatsApp son plantillas de ejemplo; los precios son estimados de ejemplo en MXN; la activación de Windows y Office se hace únicamente con la licencia del cliente y no se venden licencias.
 
